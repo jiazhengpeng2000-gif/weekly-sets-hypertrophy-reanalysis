@@ -1,0 +1,19 @@
+rule,paper,measure,region,lo,hi
+direct,Schoenfeld2019,Lateral Thigh MT,lower,27.0,45.0
+direct,Schoenfeld2019,Mid-Thigh MT,lower,27.0,45.0
+direct,Brigatto2022,Vastus Lateralis MT,lower,24.0,32.0
+direct,Enes2023,Sum of Lateral Thigh MT,lower,29.71285714,33.57
+direct,Enes2023,Vastus Lateralis Cross-Sectional Area (Ultrasound),lower,29.71285714,33.57
+fractional,Schoenfeld2019,Lateral Thigh MT,lower,27.0,45.0
+fractional,Schoenfeld2019,Mid-Thigh MT,lower,27.0,45.0
+fractional,Brigatto2022,Vastus Lateralis MT,lower,24.0,32.0
+fractional,Enes2023,Sum of Lateral Thigh MT,lower,29.71285714,33.57
+fractional,Enes2023,Vastus Lateralis Cross-Sectional Area (Ultrasound),lower,29.71285714,33.57
+all,Schoenfeld2019,Lateral Thigh MT,lower,27.0,45.0
+all,Schoenfeld2019,Mid-Thigh MT,lower,27.0,45.0
+all,Brigatto2022,Biceps Brachii MT,upper,24.0,32.0
+all,Brigatto2022,Triceps Brachii MT,upper,24.0,32.0
+all,Brigatto2022,Vastus Lateralis MT,lower,24.0,32.0
+all,Radaelli2015,Elbow Extensors MT,upper,27.0,45.0
+all,Enes2023,Sum of Lateral Thigh MT,lower,29.71285714,33.57
+all,Enes2023,Vastus Lateralis Cross-Sectional Area (Ultrasound),lower,29.71285714,33.57

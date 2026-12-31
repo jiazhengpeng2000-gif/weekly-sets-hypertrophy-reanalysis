@@ -1,0 +1,114 @@
+paper,id,number,pool,W,F,weeks,n,measure,train.status
+Amirthalingam2016,1,1,1.Triceps MT,11.0,1.5,6.0,9,Triceps MT,trained
+Amirthalingam2016,2,1,1.Biceps MT,8.5,1.5,6.0,9,Biceps MT,trained
+Amirthalingam2016,3,1,1.Anterior Thigh MT,14.0,1.0,6.0,9,Anterior Thigh MT,trained
+Amirthalingam2016,4,1,1.Triceps MT,16.0,1.5,6.0,10,Triceps MT,trained
+Amirthalingam2016,5,1,1.Biceps MT,11.0,1.5,6.0,10,Biceps MT,trained
+Amirthalingam2016,6,1,1.Anterior Thigh MT,24.0,1.0,6.0,10,Anterior Thigh MT,trained
+Longo2022,7,2,2.Quad CSA,6.0,2.0,10.0,14,Quad CSA,untrained
+Longo2022,8,2,2.Quad CSA,4.6,2.0,10.0,14,Quad CSA,untrained
+Longo2022,9,3,3.Quad CSA,9.0,2.0,10.0,14,Quad CSA,untrained
+Longo2022,10,3,3.Quad CSA,6.0,2.0,10.0,14,Quad CSA,untrained
+Starkey1996,13,5,5.MED MT,3.0,3.0,14.0,14,MED MT,untrained
+Starkey1996,14,5,5.LATER MT,3.0,3.0,14.0,14,LATER MT,untrained
+Starkey1996,15,5,5.20% Anterior Thigh MT,3.0,3.0,14.0,14,20% Anterior Thigh MT,untrained
+Starkey1996,16,5,5.40% Anterior Thigh MT,3.0,3.0,14.0,14,40% Anterior Thigh MT,untrained
+Starkey1996,17,5,5.60% Anterior Thigh MT,3.0,3.0,14.0,14,60% Anterior Thigh MT,untrained
+Starkey1996,18,5,5.20% Lateral Thigh MT,3.0,3.0,14.0,14,20% Lateral Thigh MT,untrained
+Starkey1996,19,5,5.40% Lateral Thigh MT,3.0,3.0,14.0,14,40% Lateral Thigh MT,untrained
+Starkey1996,20,5,5.60% Lateral Thigh MT,3.0,3.0,14.0,14,60% Lateral Thigh MT,untrained
+Starkey1996,21,5,5.40% Posterior Thigh MT,3.0,3.0,14.0,14,40% Posterior Thigh MT,untrained
+Starkey1996,22,5,5.60% Posterior Thigh MT,3.0,3.0,14.0,14,60% Posterior Thigh MT,untrained
+Starkey1996,23,5,5.MED MT,9.0,3.0,14.0,17,MED MT,untrained
+Starkey1996,24,5,5.LATER MT,9.0,3.0,14.0,17,LATER MT,untrained
+Starkey1996,25,5,5.20% Anterior Thigh MT,9.0,3.0,14.0,17,20% Anterior Thigh MT,untrained
+Starkey1996,26,5,5.40% Anterior Thigh MT,9.0,3.0,14.0,17,40% Anterior Thigh MT,untrained
+Starkey1996,27,5,5.60% Anterior Thigh MT,9.0,3.0,14.0,17,60% Anterior Thigh MT,untrained
+Starkey1996,28,5,5.20% Lateral Thigh MT,9.0,3.0,14.0,17,20% Lateral Thigh MT,untrained
+Starkey1996,29,5,5.40% Lateral Thigh MT,9.0,3.0,14.0,17,40% Lateral Thigh MT,untrained
+Starkey1996,30,5,5.60% Lateral Thigh MT,9.0,3.0,14.0,17,60% Lateral Thigh MT,untrained
+Starkey1996,31,5,5.40% Posterior Thigh MT,9.0,3.0,14.0,17,40% Posterior Thigh MT,untrained
+Starkey1996,32,5,5.60% Posterior Thigh MT,9.0,3.0,14.0,17,60% Posterior Thigh MT,untrained
+Ronnestad2007,43,7,7.Quad CSA,6.0,3.0,11.0,10,Quad CSA,untrained
+Ronnestad2007,44,7,7.Hamstring CSA,3.0,3.0,11.0,10,Hamstring CSA,untrained
+Ronnestad2007,45,7,7.Trapezius CSA,9.0,1.5,11.0,5,Trapezius CSA,untrained
+Ronnestad2007,46,7,7.Quad CSA,18.0,3.0,11.0,11,Quad CSA,untrained
+Ronnestad2007,47,7,7.Hamstring CSA,9.0,3.0,11.0,11,Hamstring CSA,untrained
+Ronnestad2007,48,7,7.Trapezius CSA,3.0,1.5,11.0,5,Trapezius CSA,untrained
+Evangelista2021,50,9,9.Triceps Brachii MT,28.0,2.0,8.0,35,Triceps Brachii MT,untrained
+Evangelista2021,54,9,9.Triceps Brachii MT,32.0,4.0,8.0,32,Triceps Brachii MT,untrained
+Schoenfeld2019,77,18,18.Elbow Flexor MT,3.0,1.5,8.0,11,Elbow Flexor MT,trained
+Schoenfeld2019,78,18,18.Elbow Extensor MT,3.0,1.5,8.0,11,Elbow Extensor MT,trained
+Schoenfeld2019,79,18,18.Mid-Thigh MT,9.0,3.0,8.0,11,Mid-Thigh MT,trained
+Schoenfeld2019,80,18,18.Lateral Thigh MT,9.0,3.0,8.0,11,Lateral Thigh MT,trained
+Schoenfeld2019,81,18,18.Elbow Flexor MT,9.0,1.5,8.0,12,Elbow Flexor MT,trained
+Schoenfeld2019,82,18,18.Elbow Extensor MT,9.0,1.5,8.0,11,Elbow Extensor MT,trained
+Schoenfeld2019,83,18,18.Mid-Thigh MT,27.0,3.0,8.0,9,Mid-Thigh MT,trained
+Schoenfeld2019,84,18,18.Lateral Thigh MT,27.0,3.0,8.0,12,Lateral Thigh MT,trained
+Schoenfeld2019,85,18,18.Elbow Flexor MT,15.0,1.5,8.0,11,Elbow Flexor MT,trained
+Schoenfeld2019,86,18,18.Elbow Extensor MT,15.0,1.5,8.0,11,Elbow Extensor MT,trained
+Schoenfeld2019,87,18,18.Mid-Thigh MT,45.0,3.0,8.0,9,Mid-Thigh MT,trained
+Schoenfeld2019,88,18,18.Lateral Thigh MT,45.0,3.0,8.0,11,Lateral Thigh MT,trained
+Brigatto2022,89,23,23.Biceps Brachii MT,12.0,2.0,8.0,9,Biceps Brachii MT,trained
+Brigatto2022,90,23,23.Triceps Brachii MT,12.0,2.0,8.0,9,Triceps Brachii MT,trained
+Brigatto2022,91,23,23.Vastus Lateralis MT,16.0,2.0,8.0,9,Vastus Lateralis MT,trained
+Brigatto2022,92,23,23.Biceps Brachii MT,18.0,2.0,8.0,9,Biceps Brachii MT,trained
+Brigatto2022,93,23,23.Triceps Brachii MT,18.0,2.0,8.0,9,Triceps Brachii MT,trained
+Brigatto2022,94,23,23.Vastus Lateralis MT,24.0,2.0,8.0,9,Vastus Lateralis MT,trained
+Brigatto2022,95,23,23.Biceps Brachii MT,24.0,2.0,8.0,9,Biceps Brachii MT,trained
+Brigatto2022,96,23,23.Triceps Brachii MT,24.0,2.0,8.0,9,Triceps Brachii MT,trained
+Brigatto2022,97,23,23.Vastus Lateralis MT,32.0,2.0,8.0,9,Vastus Lateralis MT,trained
+Radaelli2015,100,26,26.Elbow Flexors MT,4.5,3.0,24.33,12,Elbow Flexors MT,untrained
+Radaelli2015,101,26,26.Elbow Extensors MT,6.0,3.0,24.33,12,Elbow Extensors MT,untrained
+Radaelli2015,102,26,26.Elbow Flexors MT,13.5,3.0,24.33,13,Elbow Flexors MT,untrained
+Radaelli2015,103,26,26.Elbow Extensors MT,18.0,3.0,24.33,13,Elbow Extensors MT,untrained
+Radaelli2015,104,26,26.Elbow Flexors MT,22.5,3.0,24.33,13,Elbow Flexors MT,untrained
+Radaelli2015,105,26,26.Elbow Extensors MT,30.0,3.0,24.33,13,Elbow Extensors MT,untrained
+Heaselgrave2019,130,36,36.Biceps MT,6.0,1.0,6.0,17,Biceps MT,trained
+Heaselgrave2019,131,36,36.Biceps MT,12.0,2.0,6.0,15,Biceps MT,trained
+Heaselgrave2019,132,36,36.Biceps MT,18.0,2.0,6.0,17,Biceps MT,trained
+Barcelos2018,133,38,38.Vastus Lateralis CSA,15.0,5.0,8.0,19,Vastus Lateralis CSA,untrained
+Barcelos2018,134,38,38.Vastus Lateralis CSA,9.0,3.0,8.0,10,Vastus Lateralis CSA,untrained
+Barcelos2018,135,38,38.Vastus Lateralis CSA,6.0,2.0,8.0,9,Vastus Lateralis CSA,untrained
+Aube2022,144,41,41.Middle Anterior Thigh MT (VI+RF),12.0,2.0,8.0,13,Middle Anterior Thigh MT (VI+RF),trained
+Aube2022,145,41,41.Distal Anterior Thight MT (VI+RF),12.0,2.0,8.0,13,Distal Anterior Thight MT (VI+RF),trained
+Aube2022,146,41,41.Middle Anterior Thigh MT (VI+RF),18.0,2.0,8.0,12,Middle Anterior Thigh MT (VI+RF),trained
+Aube2022,147,41,41.Distal Anterior Thight MT (VI+RF),18.0,2.0,8.0,12,Distal Anterior Thight MT (VI+RF),trained
+Aube2022,148,41,41.Middle Anterior Thigh MT (VI+RF),24.0,2.0,8.0,10,Middle Anterior Thigh MT (VI+RF),trained
+Aube2022,149,41,41.Distal Anterior Thight MT (VI+RF),24.0,2.0,8.0,10,Distal Anterior Thight MT (VI+RF),trained
+Sooneste2013,156,45,45.Elbow Flexor (Biceps Brachii + Brachialis) CSA,2.0,2.0,12.0,7,Elbow Flexor (Biceps Brachii + Brachialis) CSA,untrained
+Sooneste2013,157,45,45.Elbow Flexor (Biceps Brachii + Brachialis) CSA,6.0,2.0,12.0,7,Elbow Flexor (Biceps Brachii + Brachialis) CSA,untrained
+Bottaro2011,158,48,48.Biceps Brachii MT,2.0,2.0,12.0,11,Biceps Brachii MT,untrained
+Bottaro2011,159,48,48.Rectus Femoris MT,6.0,2.0,12.0,11,Rectus Femoris MT,untrained
+Bottaro2011,160,48,48.Biceps Brachii MT,6.0,2.0,12.0,13,Biceps Brachii MT,untrained
+Bottaro2011,161,48,48.Rectus Femoris MT,2.0,2.0,12.0,13,Rectus Femoris MT,untrained
+Mitchell2012,162,51,51.Quadriceps Muscle Volume,3.0,3.0,10.0,12,Quadriceps Muscle Volume,untrained
+Mitchell2012,165,51,51.Quadriceps Muscle Volume,9.0,3.0,10.0,12,Quadriceps Muscle Volume,untrained
+Ostrowski1997,168,52,52.Rectus Femoris CSA (Ultrasound),2.0,1.0,10.0,9,Rectus Femoris CSA (Ultrasound),trained
+Ostrowski1997,170,52,52.Triceps MT,5.0,1.5,10.0,9,Triceps MT,trained
+Ostrowski1997,171,52,52.Rectus Femoris CSA (Ultrasound),4.0,1.0,10.0,9,Rectus Femoris CSA (Ultrasound),trained
+Ostrowski1997,173,52,52.Triceps MT,10.0,1.5,10.0,9,Triceps MT,trained
+Ostrowski1997,174,52,52.Rectus Femoris CSA (Ultrasound),8.0,1.0,10.0,9,Rectus Femoris CSA (Ultrasound),trained
+Ostrowski1997,176,52,52.Triceps MT,20.0,1.5,10.0,9,Triceps MT,trained
+Barcelos2015,185,57,57.Quad CSA (MRI),2.0,2.0,8.0,10,Quad CSA (MRI),untrained
+Barcelos2015,186,57,57.Quad CSA (MRI),6.0,2.0,8.0,10,Quad CSA (MRI),untrained
+Roth2023,189,59,59.Rectus Femoris (50% length) Muscle Thickness,9.0,2.0,6.0,19,Rectus Femoris (50% length) Muscle Thickness,trained
+Roth2023,190,59,59.Rectus Femoris (75% length) Muscle Thickness,9.0,2.0,6.0,19,Rectus Femoris (75% length) Muscle Thickness,trained
+Roth2023,191,59,59.Rectus Femoris (50% length) Muscle Thickness,15.0,2.0,6.0,19,Rectus Femoris (50% length) Muscle Thickness,trained
+Roth2023,192,59,59.Rectus Femoris (75% length) Muscle Thickness,15.0,2.0,6.0,19,Rectus Femoris (75% length) Muscle Thickness,trained
+Hammarström2020,193,65,65.Knee-extensor CSA (MRI),5.166666667,2.583,12.0,34,Knee-extensor CSA (MRI),untrained
+Hammarström2020,194,65,65.Knee-extensor CSA (MRI),15.5,2.583,12.0,34,Knee-extensor CSA (MRI),untrained
+Enes2023,195,66,66.Vastus Lateralis Cross-Sectional Area (Ultrasound),21.14142857,2.0,14.0,10,Vastus Lateralis Cross-Sectional Area (Ultrasound),trained
+Enes2023,196,66,66.Sum of Lateral Thigh MT,21.14142857,2.0,14.0,10,Sum of Lateral Thigh MT,trained
+Enes2023,197,66,66.Vastus Lateralis Cross-Sectional Area (Ultrasound),29.71285714,2.0,14.0,10,Vastus Lateralis Cross-Sectional Area (Ultrasound),trained
+Enes2023,198,66,66.Sum of Lateral Thigh MT,29.71285714,2.0,14.0,10,Sum of Lateral Thigh MT,trained
+Enes2023,199,66,66.Vastus Lateralis Cross-Sectional Area (Ultrasound),33.57,2.0,14.0,11,Vastus Lateralis Cross-Sectional Area (Ultrasound),trained
+Enes2023,200,66,66.Sum of Lateral Thigh MT,33.57,2.0,14.0,11,Sum of Lateral Thigh MT,trained
+Van Vossel2023,201,67,67.Quadriceps Muscle Volume,6.947368,2.0,10.0,21,Quadriceps Muscle Volume,untrained
+Van Vossel2023,202,67,67.Hamstrings Muscle Volume,6.947368,2.0,10.0,21,Hamstrings Muscle Volume,untrained
+Van Vossel2023,203,67,67.Biceps Brachii Muscle Volume,6.947368,2.0,10.0,21,Biceps Brachii Muscle Volume,untrained
+Van Vossel2023,204,67,67.Triceps Brachii Muscle Volume,6.947368,2.0,10.0,21,Triceps Brachii Muscle Volume,untrained
+Van Vossel2023,207,67,67.Quadriceps Muscle Volume,10.5,3.0,10.0,21,Quadriceps Muscle Volume,untrained
+Van Vossel2023,208,67,67.Hamstrings Muscle Volume,10.5,3.0,10.0,21,Hamstrings Muscle Volume,untrained
+Van Vossel2023,209,67,67.Biceps Brachii Muscle Volume,10.5,3.0,10.0,21,Biceps Brachii Muscle Volume,untrained
+Van Vossel2023,210,67,67.Triceps Brachii Muscle Volume,10.5,3.0,10.0,21,Triceps Brachii Muscle Volume,untrained

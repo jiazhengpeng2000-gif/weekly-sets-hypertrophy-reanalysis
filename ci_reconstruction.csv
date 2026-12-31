@@ -1,0 +1,7 @@
+low_id,high_id,site,lower,upper,df,pooled_pre,pooled_post,se_diff,sd_change,r
+1,4,"Muscle thickness - Triceps brachii (ultrasound, right posterior upper arm at 50% acromion to lateral epicondyle)",-7.02,2.77,17,6.6000000000000005,5.947268280479703,2.320107999689215,5.049549754394316,0.680628849857619
+1,4,"Muscle thickness - Triceps brachii (ultrasound, right posterior upper arm at 50% acromion to lateral epicondyle)",-7.02,2.77,15,6.6000000000000005,5.947268280479703,2.296559170352982,4.998297405190323,0.6871887214109225
+2,5,"Muscle thickness - Biceps brachii (ultrasound, right anterior upper arm at 50% acromion to lateral epicondyle)",-2.14,6.15,17,4.756234298884187,4.161730409336962,1.964626692280245,4.275870016744523,0.547098106895141
+2,5,"Muscle thickness - Biceps brachii (ultrasound, right anterior upper arm at 50% acromion to lateral epicondyle)",-2.14,6.15,15,4.756234298884187,4.161730409336962,1.9446859573264785,4.232470427888435,0.5564255647272652
+3,6,"Muscle thickness - Anterior thigh (rectus femoris + vastus intermedius [printed 'vastus intermedialis'], ultrasound, right limb at 50% inguinal fold to superior patella)",-2.16,5.29,17,8.487638069569178,8.468905061528112,1.7655571601312212,3.8426093636606393,0.8972934740119898
+3,6,"Muscle thickness - Anterior thigh (rectus femoris + vastus intermedius [printed 'vastus intermedialis'], ultrasound, right limb at 50% inguinal fold to superior patella)",-2.16,5.29,15,8.487638069569178,8.468905061528112,1.7476369580316362,3.8036073205993777,0.899367861320139

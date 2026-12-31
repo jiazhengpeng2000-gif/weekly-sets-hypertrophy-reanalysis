@@ -1,0 +1,69 @@
+source("utf8.R")
+a=read.csv("full.csv",check.names=FALSE);a$post.mean[a$es.id==44]=65.57067;a$post.mean[a$es.id==46]=81.74976
+a=subset(a,sets.week.fractional>0&frequency.fractional>0&hyp.whole.or.fiber=="whole"&!grepl("circumference",measure,ignore.case=TRUE))
+a$paper=paste0(a$first.author,a$year)
+a$key=interaction(a$number,a$pool.id,a$frequency.fractional,drop=TRUE)
+a=a[ave(a$sets.week.fractional,a$key,FUN=function(x)length(unique(x)))>1,]
+stopifnot(nrow(a)==99)
+a$weeks[a$number==51]=10
+a$n[match(c(82,83,87),a$es.id)]=c(11,9,9)
+a$se=with(a,sqrt(((pre.sd/pre.mean)^2+(post.sd/post.mean)^2-2*ri*pre.sd*post.sd/post.mean/pre.mean)/n))
+stopifnot("Hammarström2020"%in%a$paper,length(unique(a$paper))==17)
+predict92=function(tag,scale=.03,top=.18,n=40,rho=1,sd=.1,U=24){
+ M=matrix(0,n,n);i=1:(n-1);M[cbind(i,i+1)]=i/sqrt(4*i*i-1)
+ q=eigen(M+t(M),symmetric=TRUE);u=top*(q$values+1)/2;p=q$vectors[1,]^2*dnorm(u,0,scale);p=p/sum(p)
+ lw=as.vector(log(outer(p,p)))
+ ev=function(T){w=lw-.5*(T[,1]+log1p(T[,3]*sd^2)-T[,2]^2/(sd^(-2)+T[,3]));max(w)+log(sum(exp(w-max(w))))}
+ Q=lapply(split(a,a$paper),function(g){
+  k=nrow(g);g=g[order(g$key,g$sets.week.fractional),]
+  lo=match(g$key,g$key);j=which(lo!=seq_len(k))
+  C=diag(k)[j,,drop=FALSE]-diag(k)[lo[j],,drop=FALSE]
+  W=g$sets.week.fractional
+  V=outer(g$se,g$se)*outer(g$number,g$number,"==")*(.5+.5*outer(g$pool.id,g$pool.id,"=="))*ifelse(outer(g$group,g$group,"=="),1,ifelse(g$design=="between",0,.5))
+  S=C%*%V%*%t(C);H=tcrossprod(C)/2
+  x=function(m){f=switch(tag,sqrt=function(z)sqrt(1+z),linear=identity,log=log1p,Emax=function(z)z/(10+z),cap12=function(z)pmin(z,12),cap18=function(z)pmin(z,18),cap24=function(z)pmin(z,24),sqrtcap18=function(z)sqrt(1+pmin(z,18)),sqrtcap24=function(z)sqrt(1+pmin(z,24)));C%*%((g$weeks/10)*f(W)/(f(U)-f(3)))}
+  A=C%*%log(g$post.mean/g$pre.mean);X=x(substr(tag,1,1));B=x(substr(paste0(tag,"Z"),2,2))
+  G=tcrossprod(B)*(rho+(1-rho)*outer(lo[j],lo[j],"=="))
+  do.call(rbind,lapply(u,function(v){
+   L=chol(S+v^2*H)
+   D=backsolve(L,cbind(A,X),transpose=TRUE)
+   T=solve(t(L));e=eigen(T%*%G%*%t(T),symmetric=TRUE)
+   Y=t(e$vectors)%*%D;r=1+outer(u^2,e$values)
+   v1=1/r
+   cbind(length(j)*log(2*pi)+2*sum(log(diag(L)))+rowSums(log(r))+v1%*%Y[,1]^2,v1%*%(Y[,1]*Y[,2]),v1%*%Y[,2]^2)
+  }))
+ })
+ T=Reduce("+",Q);sapply(Q,function(x)ev(T)-ev(T-x))
+}
+z=read.csv("folds93.csv")
+b=read.csv("priors93.csv")
+old=read.csv("full.csv")
+errors=c()
+for(i in seq_len(nrow(b))){
+ h=b[i,]
+ if(h$case=="raw"){
+  j=match(a$es.id,old$es.id)
+  a$post.mean=old$post.mean[j];a$n=old$n[j];a$weeks=old$weeks[j]
+  a$se=with(a,sqrt(((pre.sd/pre.mean)^2+(post.sd/post.mean)^2-2*ri*pre.sd*post.sd/post.mean/pre.mean)/n))
+ }
+ g=subset(z,case==h$case&sd==h$sd&anchor==h$anchor)
+ f=predict92(h$model,sd=h$sd,U=h$anchor)
+ score=function(tag){e=g[g$model==tag,];e$score[match(names(f),e$paper)]}
+ d=f-score(h$ref)
+ errors=c(errors,max(abs(f-score(h$model))))
+ stopifnot(abs(sum(f)-h$score)<1e-10,abs(sum(d)-h$delta)<1e-10,abs(sd(d)*sqrt(17)-h$se)<1e-10)
+}
+print(max(errors));stopifnot(max(errors)<1e-10)
+for(m in c("all","direct","fractional")){
+ w=split(a[[paste0("sets.week.",m)]],a$key)
+ j=sapply(w,function(x)length(unique(x[x>=24]))>=2)
+ g=a[a$key%in%names(w)[j],]
+ stopifnot(sum(j)==ifelse(m=="all",8,5),length(unique(g$paper))==ifelse(m=="all",4,3),length(unique(g$key[g$upper.lower=="upper"]))==ifelse(m=="all",3,0))
+}
+x=read.csv("matched_draws93.csv");t=read.csv("matched93.csv")
+for(i in seq_len(nrow(t))){
+ g=subset(x,design==t$design[i]&cap==t$cap[i])
+ hit=function(x)(x>1e-9)+.5*(abs(x)<=1e-9)
+ p=hit(g$root);q=hit(g$captrue);s=(p+q)/2
+ stopifnot(length(p)==1500,max(abs(c(mean(p),mean(q),mean(s),sd(s)/sqrt(1500))-unlist(t[i,3:6])))<1e-12)
+}

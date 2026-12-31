@@ -1,0 +1,122 @@
+source("utf8.R")
+# Rebuild contrasts from the public arm table in base R.
+a=read.csv("full.csv",check.names=FALSE);a$post.mean[a$es.id==44]=65.57067;a$post.mean[a$es.id==46]=81.74976
+a=subset(a,sets.week.fractional>0&frequency.fractional>0&hyp.whole.or.fiber=="whole"&!grepl("circumference",measure,ignore.case=TRUE))
+a$paper=paste0(a$first.author,a$year)
+a$key=interaction(a$number,a$pool.id,drop=TRUE)
+a=a[ave(a$sets.week.fractional,a$key,FUN=function(x)length(unique(x)))>1,]
+stopifnot(nrow(a)==113)
+n=40;M=matrix(0,n,n);i=1:(n-1);M[cbind(i,i+1)]=i/sqrt(4*i*i-1)
+q=eigen(M+t(M),symmetric=T);u=.09*(q$values+1);p=q$vectors[1,]^2*dnorm(u,0,.03);p=p/sum(p)
+gr=expand.grid(a=u^2,b=u^2);lw=as.vector(log(outer(p,p)))
+a$weeks[a$number==51]=10
+a$n[match(c(82,83,87),a$es.id)]=c(11,9,9)
+errors=list()
+test=function(key,x,y){
+ stopifnot(length(x)==length(y))
+ d=max(abs(x-y))
+ if(!is.finite(d)||d>1e-9){print(list(key,x,y));stop("mismatch")}
+ errors[[key]]<<-max(c(errors[[key]],d))
+}
+s=read.csv('separation96.csv')
+for(tag in unique(s$scenario)){
+ r=read.csv(switch(tag,fitted="replicates.csv",standard="replicates_standard.csv",u18="replicates_u18.csv",prospective="matched_draws93.csv"))
+ for(i in which(s$scenario==tag)){
+  z=s[i,]
+  if(tag=='prospective'){
+   g=r[r$design==z$A&r$cap==z$B,];x=g$root;y=g$captrue
+  }else{
+   x=with(r[r$truth==z$A,],get(z$A)-get(z$B));y=with(r[r$truth==z$B,],get(z$B)-get(z$A))
+  }
+  v=switch(z$direction,A=x,B=y,both=c(x,y))
+  test('counts',c(length(v),sum(v>0),sum(v>=4),sum(v> -4&v<4),sum(v<= -4)),unlist(z[5:9]))
+ }
+}
+I=read.csv('intervals96.csv')
+for(i in seq_len(nrow(I))){
+ z=I[i,];g=a[match(c(z$low,z$high),a$es.id),]
+ r=if(z$r=='archive')g$ri else rep(as.numeric(z$r),2)
+ d=with(g,diff(log(post.mean)-log(pre.mean)))
+ se=with(g,sqrt(sum(((pre.sd/pre.mean-post.sd/post.mean)^2+2*(1-r)*pre.sd*post.sd/pre.mean/post.mean)/n)))
+ test('intervals',c(r,d,se,d+c(-1,1)*1.96*se),unlist(z[7:12]))
+}
+vv='Van Vossel2023'
+z=read.csv("denominators96.csv");ix=match(z$id,a$es.id)
+stopifnot(setequal(z$id,c(201:204,207:210)),all(a$design[ix]=="within"),all(a$paper[ix]==vv))
+nn=with(a,(delta.sd[ix]/delta.se[ix])^2)
+test('implied_n',nn,z$implied_n);stopifnot(all(round(nn)==21))
+prep=function(g){
+  g$se=with(g,sqrt(((pre.sd/pre.mean)^2+(post.sd/post.mean)^2-2*ri*pre.sd*post.sd/post.mean/pre.mean)/n))
+  k=nrow(g);g=g[order(g$key,g$sets.week.fractional,g$frequency.fractional),]
+  lo=match(g$key,g$key);j=which(lo!=1:k)
+  C=diag(k)[j,,drop=FALSE]-diag(k)[lo[j],,drop=FALSE]
+  V=outer(g$se,g$se)*outer(g$number,g$number,"==")*(.5+.5*outer(g$pool.id,g$pool.id,"=="))*ifelse(outer(g$group,g$group,"=="),1,ifelse(g$design=="between",0,.5))
+  S=C%*%V%*%t(C);H=tcrossprod(C)/2
+  L=lapply(u,function(t)chol(S+t*t*H))
+  U=do.call(rbind,lapply(L,chol2inv))
+  Z=C%*%cbind(log(g$post.mean/g$pre.mean),log(g$frequency.fractional),g$frequency.fractional,0)
+  UZ=U%*%Z
+  dot=function(x,y)colSums(matrix(x*y,length(j)))
+  A=dot(Z[,1],UZ[,1])+length(j)*log(2*pi)+sapply(L,function(l)2*sum(log(diag(l))))
+  E=sapply(2:4,function(i)dot(Z[,1],UZ[,i]))
+  K=sapply(2:4,function(i)dot(Z[,i],UZ[,i]))
+  function(f,an,zero){
+   x=drop(C%*%(g$weeks/10*f(g$sets.week.fractional)/(f(an)-f(3))))
+   h=dot(x,drop(U%*%x));b=dot(x,UZ[,1]);J=sapply(2:4,function(i)dot(x,UZ[,i]))
+   den=1+gr$b*h;w=gr$b/den;ii=rep(1:n,n)
+   cbind(A+log(den)-w*b*b,(b/den)*(!zero),(h/den)*(!zero),
+     E[ii,]-w*b*J[ii,],J[ii,]/den*(!zero),K[ii,]-w*J[ii,]^2)
+  }
+}
+arch=prep(a[ix,]);a$n[ix]=round(nn)
+P=lapply(split(a,a$paper),prep)
+trained=unique(a$paper[a$train.status=='trained'])
+ff=read.csv("folds96.csv");ee=read.csv("estimates96.csv")
+lse=function(w)max(w)+log(sum(exp(w-max(w))))
+ev=function(X,i,ci=FALSE){
+ h=100+X[,3];k=100+X[,9+i];b=X[,2];d=X[,3+i];z=X[,6+i]
+ det=h*k-z*z
+ w=lw-.5*(X[,1]-(k*b*b-2*z*b*d+h*d*d)/det+log(det/10000))
+ if(!ci)return(lse(w))
+ mass=exp(w-lse(w))
+ qu=function(m,s)sapply(c(.025,.5,.975),function(p)uniroot(function(v)sum(mass*pnorm(v,m,s))-p,c(-5,5),tol=1e-14)$root)
+ c(qu((k*b-z*d)/det,sqrt(k/det)),qu((h*d-z*b)/det,sqrt(h/det)))
+}
+ad=c('log','linear','none')
+scores=list();nf=0
+for(an in c(24,18))for(m in unique(ee$model[ee$anchor==an])){
+ cat('Checking',an,m,'\n')
+ theta=switch(m,power=-1+((1:150)-.5)/30,knot=6+((1:156)-.5)/4,0)
+ zero=m%in%c('zeroL','zeroR')
+ results=lapply(theta,function(t){
+  f=switch(m,power=function(w)expm1(t*log1p(w))/t,knot=function(w)pmin(w,t),linear=identity,zeroL=identity,sqrtcap18=function(w)sqrt(1+pmin(w,18)),sqrtcap24=function(w)sqrt(1+pmin(w,24)),function(w)sqrt(1+w))
+  Q=lapply(P,function(p)p(f,an,zero))
+  alt=Q;alt[[vv]]=arch(f,an,zero)
+  samples=list(full=Q,omit=Q[names(Q)!='Radaelli2015'],trained=Q[names(Q)%in%trained],archive=alt,withoutVV=Q[names(Q)!=vv])
+  lapply(samples,function(TT){
+   total=Reduce('+',TT)
+   score=function(X)vapply(1:3,function(i)ev(X,i),numeric(1))
+   list(val=cbind(total=score(total),sapply(TT,function(x)score(total-x))),ci=if(length(theta)==1)sapply(1:3,function(i)ev(total,i,TRUE)))
+  })
+ })
+ for(sa in names(results[[1]]))for(i in 1:3){
+  A=do.call(rbind,lapply(results,function(o)o[[sa]]$val[i,]))
+  sc=apply(A,2,lse);val=as.numeric(sc[1])-sc[-1]
+  row=subset(ee,sample==sa&model==m&anchor==an&adjust==ad[i])
+  folded=subset(ff,sample==sa&model==m&anchor==an&adjust==ad[i])
+  stopifnot(nrow(row)==1,setequal(names(val),folded$paper))
+  test('folds',val,folded$score[match(names(val),folded$paper)]);nf=nf+length(val)
+  key=paste(sa,i,an);scores[[paste(key,m)]]=val
+  diff=val-scores[[paste(key,row$ref)]]
+  test('scores',c(sum(val),sum(diff),sqrt(length(val))*sd(diff)),unlist(row[c('elpd','delta','se')]))
+  if(length(theta)>1){
+   w=exp(A[,1]-sc[1]);ci=approx(cumsum(w)-w/2,theta,c(.025,.5,.975),rule=2)$y
+   test('shapes',ci,unlist(row[12:14]))
+  }else{
+   ci=results[[1]][[sa]]$ci[,i];if(zero)ci[1:3]=0;if(i==3)ci[4:6]=0
+   test('coefficients',ci,unlist(row[12:17]))
+  }
+ }
+}
+stopifnot(nf==nrow(ff))
+cat('Verified',nf,'folds. Maximum absolute errors\n');print(unlist(errors),digits=10)
